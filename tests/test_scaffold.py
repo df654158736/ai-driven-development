@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -46,6 +47,21 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn(b"confirmed fictional goal",original)
         self.assertNotEqual(self.run_cli("init",self.target,"--answers",self.answers,"--apply").returncode,0)
         self.assertEqual(p.read_bytes(),original)
+    def test_core_skills_are_installed_and_linked(self):
+        result=self.run_cli("init",self.target,"--answers",self.answers,"--apply")
+        self.assertEqual(result.returncode,0,result.stderr)
+        generated=[p for p in self.target.rglob("*") if p.is_file()]
+        self.assertEqual(len(generated),7)
+        for name in ("goal-driven-development","goal-aligned-design","codebase-design"):
+            installed=self.target/".agents/skills"/name/"SKILL.md"
+            self.assertEqual(installed.read_bytes(),(ROOT/"skills"/name/"SKILL.md").read_bytes())
+            self.assertIn(name,(self.target/"AGENTS.md").read_text())
+        for doc in generated:
+            if doc.suffix==".md":
+                for link in re.findall(r"\]\(([^)]+)\)",doc.read_text()):
+                    if "://" not in link:
+                        self.assertTrue((doc.parent/link).is_file(),f"Broken link in {doc}: {link}")
+        self.assertFalse((self.target/".agents/skills/debug-agent-reallink").exists())
     def test_existing_nonempty_refused(self):
         self.target.mkdir()
         (self.target/"existing.py").write_text("unchanged")

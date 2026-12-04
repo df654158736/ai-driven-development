@@ -8,6 +8,10 @@ description: Guide autonomous multi-stage software development, major changes, a
 ## Establish the goal
 Read the user's decisions and existing project rules first. Ask only for consequential missing decisions: who benefits, what observable outcome they need, scope and exclusions, non-negotiable constraints, acceptance conditions, authorized environments and actions. Distinguish facts, assumptions, candidates, and open decisions. Reuse existing requirements and tests; never create duplicate authorities. Adoption must not alter a confirmed stage, scope or authorization. Routine technical decisions belong to the implementer within authorization.
 
+## Compose methods only when applicable
+
+Use [goal-aligned-design](../goal-aligned-design/SKILL.md) when a consequential product or behavior choice needs resolution; for agent/harness changes its additional first principle governs responsibility, capability and stopping conditions before the iteration loop. Use [codebase-design](../codebase-design/SKILL.md) for module/interface design or structural refactoring. Do not load unrelated methods as a mandatory checklist.
+
 ## Work in stages
 1. Establish the current baseline from actual entrypoints, implementation, data and evidence. Distinguish implementation, isolated tests, real execution and acceptance.
 2. Identify the largest gap to the user outcome; compare alternatives by benefit, risks, effort, and reversibility. Prefer repairing the responsible layer and protecting shared invariants over example-specific patches.

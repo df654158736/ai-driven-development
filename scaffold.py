@@ -13,8 +13,9 @@ QUESTIONS = {
     "acceptance": "What normal result, negative case and evidence would prove success?",
     "authorization": "What environments/actions are authorized and what needs approval?",
 }
-TARGETS = ("AGENTS.md", "docs/spec.md", "docs/checklist.md", "docs/archive/README.md",
-           ".agents/skills/goal-driven-development/SKILL.md")
+CORE_SKILLS = ("goal-driven-development", "goal-aligned-design", "codebase-design")
+TARGETS = ("AGENTS.md", "docs/spec.md", "docs/checklist.md", "docs/archive/README.md") + tuple(
+    f".agents/skills/{name}/SKILL.md" for name in CORE_SKILLS)
 
 def inventory(root):
     found = []
@@ -44,7 +45,7 @@ Record stable ID, conditions, normal entry, expected result, negatives, status, 
     return dict(zip(TARGETS, [
         (HERE / "templates/AGENTS.md").read_text(), spec, checklist,
         (HERE / "templates/archive.md").read_text(),
-        (HERE / "skills/goal-driven-development/SKILL.md").read_text()
+        *((HERE / f"skills/{name}/SKILL.md").read_text() for name in CORE_SKILLS)
     ]))
 
 def validate_answers(data):
@@ -99,6 +100,6 @@ def main():
         p.parent.mkdir(parents=True, exist_ok=True)
         with p.open("x", encoding="utf-8") as out:
             out.write(files[n])
-    print("Created five files. Review Spec and decompose AC-001 before starting.")
+    print(f"Created {len(files)} files. Review Spec and decompose AC-001 before starting.")
 if __name__ == "__main__":
     main()

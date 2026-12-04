@@ -24,6 +24,10 @@ If any answer is undecided, record that and ask before implementing the affected
 
 Use the read-only [adoption guide](docs/adopt.md). Do not replace existing rules or checklists. The owning chat should integrate at a safe stage boundary.
 
+## Skill composition / Skill 按需组合
+
+The starter bundles three complementary methods: goal-driven-development (development loop), goal-aligned-design (choose the right behavior), and codebase-design (module/interface quality). The scaffold writes all three local files; AGENTS.md triggers them only when relevant. See [the skill map](docs/skills.md) for optional specialist extensions and authority boundaries.
+
 ## Principles
 
 Spec is the contract; Checklist is a living ledger; the skill chooses the next valuable change; independent review checks real benefit; archive preserves useful knowledge without loading every history file. A prior pass becomes recheck only when its evidence is affected. Task closure is not business acceptance.

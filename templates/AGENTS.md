@@ -1,6 +1,6 @@
 # Project operating rules
 
-For multi-stage development, major changes, or ongoing optimization, read [goal-driven-development](.agents/skills/goal-driven-development/SKILL.md) at kickoff and stage review. Ordinary small fixes and read-only consultation use only proportionate checks.
+For multi-stage development, major changes, or ongoing optimization, read [goal-driven-development](.agents/skills/goal-driven-development/SKILL.md) at kickoff and stage review. Ordinary small fixes and read-only consultation use only proportionate checks. For consequential product/behavior choices use [goal-aligned-design](.agents/skills/goal-aligned-design/SKILL.md); for module/interface design or structural refactoring use [codebase-design](.agents/skills/codebase-design/SKILL.md). Load each only when its role applies; for agent/harness changes the capability and responsibility principle in goal-aligned-design takes precedence over structural or scoring preferences.
 
 - Current authority: [Spec](docs/spec.md); current work and acceptance: [Checklist](docs/checklist.md); historical evidence: [archive index](docs/archive/README.md). Read only relevant sections. Existing project rules and user decisions retain precedence.
 - Choose work by user value and actual baseline; preserve scope, permissions, and acceptance criteria. No unauthorized commits, pushes, deployments, data access or deletion.
