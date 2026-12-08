@@ -32,6 +32,8 @@ The starter bundles three complementary methods: goal-driven-development (develo
 
 Spec is the contract; Checklist is a living ledger; the skill chooses the next valuable change; independent review checks real benefit; archive preserves useful knowledge without loading every history file. A prior pass becomes recheck only when its evidence is affected. Task closure is not business acceptance.
 
-Optional lifecycle reminders are explained in [hooks](docs/hooks.md). Manual closure works without hooks, and a trusted runtime is separate from script tests. No automatic acceptance, deletion, commits, push or deployment.
+**Default archive policy:** keep current state and original evidence up to date during work; consolidate superseded history once before creating/updating a user-requested outgoing handoff (or on an explicit archive request), not at every stage, turn, resume or context compaction. Receiving a handoff does not archive. The bundled [goal-driven-development skill](skills/goal-driven-development/SKILL.md#handoff-and-archive) handles this directly; an available session-handoff skill may perform the same step, without duplication. No hook installation is needed.
+
+Projects that explicitly want additional stage-closure reminders may opt into [hooks](docs/hooks.md). Reminders do not change archive timing, and a trusted runtime is separate from script tests. No automatic acceptance, deletion, commits, push or deployment.
 
 Run tests with `python3 -m unittest discover -s tests -v`.

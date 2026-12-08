@@ -1,6 +1,6 @@
 ---
 name: goal-driven-development
-description: Guide autonomous multi-stage software development, major changes, and continued iteration from a confirmed user goal through evidence-based acceptance, adaptive checklists and archive. Use for complex delivery or ongoing improvement, not routine small fixes or read-only questions.
+description: Guide autonomous multi-stage software development, major changes, and continued iteration from a confirmed user goal through evidence-based acceptance, adaptive checklists and session handoff. Use for complex delivery, ongoing improvement, creating/updating a project handoff, or explicit project archive requests, not routine small fixes or read-only questions.
 ---
 
 # Goal-driven development
@@ -24,9 +24,19 @@ Use [goal-aligned-design](../goal-aligned-design/SKILL.md) when a consequential 
 - States: pending, in progress, partial, passed, failed, blocked, recheck, decision needed. Archived describes a closed activity, not an acceptance result. No mandatory emoji or second ledger.
 - Mark affected prior successes recheck when code, dependencies, configuration, data or permissions invalidate evidence; retain the historic result and do not reopen unaffected items. Never hide a current failure, downgrade a required criterion, or turn blocked into pass.
 - Add evidence-backed gaps, merge common-cause implementation tasks without dropping acceptance IDs, reorder by expected user value, and retire disproved candidates without retiring their original goals. Ask about material product changes, not routine choices.
-- At a meaningful stage boundary, update the current spec only as needed, update the checklist with evidence, archive superseded detail using durable immutable references, and verify links and unresolved obligations. Preserve unique original evidence before removing redundant material. Do not create empty reports or touch unrelated users' changes.
+- During work and at meaningful stage boundaries, keep the current Spec, Checklist, rechecks, evidence and unresolved obligations accurate. Save original results when obtained, including failures, blocked work and any independently required run records. Retire disproved tasks without losing their evidence. These updates are not a request to consolidate historical records.
 
 ## Review and continuity
-A reviewer independent of implementation checks original goal, actual scope/authorization, baseline and candidate evidence, current state transitions, regressions and net benefit. Report blocked or unverified requirements separately. For a small routine change, proportionate tests suffice. A hook may remind an agent of unfinished closure; it cannot certify acceptance, assign another session's work or grant permissions.
+A reviewer independent of implementation checks original goal, actual scope/authorization, baseline and candidate evidence, current state transitions, regressions and net benefit. Report blocked or unverified requirements separately. For a small routine change, proportionate tests suffice. Optional hooks may remind an agent of unfinished stage closure; they do not decide archive timing, certify acceptance, assign another session's work or grant permissions. No hook is required by default.
 
-At handoff, leave one concise entry to the current spec, checklist, evidence and next action. Read history only when relevant. Do not commit, push, deploy, delete unique files, change shared state or use sensitive data without authorization.
+## Handoff and archive
+
+Unless the project or user has explicitly agreed to another schedule, consolidate superseded history once when the user requests creating or updating an outgoing handoff, before writing its entry. An explicit separate archive request also authorizes this step. Ordinary work, stage closure, turn end, context compaction, resuming a session or receiving a handoff do not trigger this consolidation.
+
+1. Check the current project rules, actual in-scope work, Spec, Checklist, relevant evidence and existing archive entries. Reuse records already covering this handoff instead of duplicating them. Do not scan unrelated projects or claim concurrent sessions' changes.
+2. Archive only useful closed or superseded detail, keeping stable IDs, original outcomes, versions and durable evidence references. Preserve unique originals, historical failures, current obligations and unresolved or unverified work. Remove redundant detail only if recoverable and authorized. If nothing has substantively changed, do not create an empty archive record.
+3. Verify links and unresolved obligations. When handing off, leave one concise entry pointing to the current Spec, Checklist, evidence and next action. Report any archive limitation honestly; preserve material that cannot safely be consolidated.
+
+If a `session-handoff` skill is available and consistent with the agreed project policy, use its outgoing workflow for this same archive step; do not perform it twice. Otherwise follow the steps above directly. Repeated saves of the same handoff do not repeat consolidation; a later requested update consolidates only newly superseded or closed material not already recorded. On receiving an existing handoff, read the entry, check current authority and evidence, then resume work; read history only when relevant.
+
+Do not commit, push, deploy, delete unique files, change shared state or use sensitive data without authorization. Archive is neither business acceptance nor a grant of additional permissions.

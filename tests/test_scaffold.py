@@ -62,6 +62,8 @@ class ScaffoldTests(unittest.TestCase):
                     if "://" not in link:
                         self.assertTrue((doc.parent/link).is_file(),f"Broken link in {doc}: {link}")
         self.assertFalse((self.target/".agents/skills/debug-agent-reallink").exists())
+        self.assertFalse((self.target/".codex").exists())
+        self.assertFalse((self.target/".agents/skills/session-handoff").exists())
     def test_existing_nonempty_refused(self):
         self.target.mkdir()
         (self.target/"existing.py").write_text("unchanged")
@@ -126,7 +128,9 @@ class HookTests(unittest.TestCase):
         self.assertEqual(self.event("SessionStart",source="resume"),{})
     def test_stage_one_continuation_and_repeated_begin(self):
         stage.manual("begin",self.root,self.session)
-        self.assertEqual(self.event()["decision"],"block")
+        reminder=self.event()
+        self.assertEqual(reminder["decision"],"block")
+        self.assertIn("Archive only if due under the agreed project policy",reminder["reason"])
         stage.manual("begin",self.root,self.session)
         self.assertEqual(self.event(),{})
         stage.manual("seal",self.root,self.session)

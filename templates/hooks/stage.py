@@ -10,7 +10,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 NOTICE = ("This session registered an unfinished stage. Review the current Checklist, "
-          "evidence, remaining work and archive under AGENTS.md; then run "
+          "evidence and remaining work under AGENTS.md. Archive only if due under the "
+          "agreed project policy, not because of this reminder; then run "
           "python3 .codex/hooks/stage.py seal. No business pass or external permission is implied.")
 
 def state_path(root, session):
