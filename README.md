@@ -4,11 +4,11 @@ A small, language- and framework-independent starter for evidence-based autonomo
 
 ## 已有项目的交付看板
 
-v0.7 新项目使用 `docs/CHECKLIST.md` 和 `.codex/delivery.json`。旧项目保留现行入口。可直接使用源码命令，首次核实后按指南建立本机基线。安装不覆盖其他版本。
+v0.7 新项目使用 `docs/CHECKLIST.md` 和 `.delivery/project.json`。旧项目保留现行入口。可直接使用源码命令，首次核实后按指南建立本机基线。安装不覆盖其他版本。
 
 从仓库根运行 `python3 delivery/flow.py install`。按[接入与验收指南](delivery/GUIDE.md)绑定已有项目，保留项目现行规范、验收编号和业务入口。接入后由 Codex 在决策、验证与切换时维护，日常不需要 Hook 或服务。用 `python3 delivery/flow.py status --root 项目目录` 只读检查。
 
-仅在获准时运行 `python3 delivery/flow.py publish 项目目录 另一项目目录 --out /本机输出目录/dashboard.html`，将 publish 换成 verify 可核对快照。可只传一个项目。页面离线运行，粘贴指令到 Codex 才由执行端核实。源文件、用户级基线、原始证据和已生成页面不进发行包。
+仅在获准时运行 `python3 delivery/flow.py publish 项目目录 --out 项目目录/.delivery/dashboard/index.html`，将 publish 换成 verify 可核对快照。每次只处理一个项目。页面离线运行，粘贴指令到 Codex 才由执行端核实。源文件、用户级基线、原始证据和已生成页面不进发行包。
 
 ## 快速开始
 
@@ -45,3 +45,7 @@ Spec is the contract; Checklist is a living ledger; the skill chooses the next v
 Projects that explicitly want additional stage-closure reminders may opt into [hooks](docs/hooks.md). Reminders do not change archive timing, and a trusted runtime is separate from script tests. No automatic acceptance, deletion, commits, push or deployment.
 
 Run tests with `python3 -m unittest discover -s tests -v`.
+
+## 项目看板
+
+在已接入项目根目录执行 `delivery dashboard`。首次生成或刷新用 `delivery dashboard --refresh`，离线打开 `.delivery/dashboard/index.html`。仅共享 `.delivery/project.json`。常规搜索、上下文收集和文档扫描排除其余本机资料，仅按任务查指定索引或原件。
