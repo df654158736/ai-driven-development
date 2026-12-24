@@ -5,12 +5,6 @@ description: Guide autonomous multi-stage software development, major changes, a
 
 # Goal-driven development
 
-## Existing delivery binding
-
-When .delivery/project.json exists, follow the project's normal AGENTS entry and installed delivery guide. Read status at start, resumption and scope checks. Maintain the existing requirements, evidence, failures, stop point and affected focus references at material changes without waiting for a reminder. Apply explicit decisions within authority. Only proposals need review. Exclude cancelled items from active work, keep paused conditions and preserve necessary safeguards when a design is retired. No live synchronization or automatic publishing. Only consolidate history at authorized outgoing handoff or explicit archive request. Use the project’s native workflow if the optional local tool is missing.
-
-Use the original checklist and the latest explicit scope decision even when an existing focus row is unchanged. At resumption, compare the actual working changes, applicable rules, attachments, unnumbered commitments and same-version receipts. Explain the chosen benefit, stop condition and return path. Record only verified session identity and responsibility. Separate an interrupted subtask from a project pause. Recheck the project, authoritative worktree, binding and snapshot before acting on a copied instruction. Health cleanup needs an explicit request and never authorizes migration. Preserve original failures and independently verify removal and external copies. See the delivery GUIDE.md in the release for the command contracts.
-
 ## Establish the goal
 Read the user's decisions and existing project rules first. Ask only for consequential missing decisions: who benefits, what observable outcome they need, scope and exclusions, non-negotiable constraints, acceptance conditions, authorized environments and actions. Distinguish facts, assumptions, candidates, and open decisions. Reuse existing requirements and tests; never create duplicate authorities. Adoption must not alter a confirmed stage, scope or authorization. Routine technical decisions belong to the implementer within authorization.
 
