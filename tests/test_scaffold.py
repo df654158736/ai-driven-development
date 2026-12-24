@@ -51,7 +51,8 @@ class ScaffoldTests(unittest.TestCase):
         result=self.run_cli("init",self.target,"--answers",self.answers,"--apply")
         self.assertEqual(result.returncode,0,result.stderr)
         generated=[p for p in self.target.rglob("*") if p.is_file()]
-        self.assertEqual(len(generated),8)
+        self.assertEqual(len(generated),9)
+        self.assertIn("!/.delivery/project.json", (self.target / ".gitignore").read_text())
         for name in ("goal-driven-development","goal-aligned-design","codebase-design"):
             installed=self.target/".agents/skills"/name/"SKILL.md"
             self.assertEqual(installed.read_bytes(),(ROOT/"skills"/name/"SKILL.md").read_bytes())
@@ -62,7 +63,7 @@ class ScaffoldTests(unittest.TestCase):
                     if "://" not in link:
                         self.assertTrue((doc.parent/link).is_file(),f"Broken link in {doc}: {link}")
         self.assertFalse((self.target/".agents/skills/debug-agent-reallink").exists())
-        self.assertEqual(json.loads((self.target/".codex/delivery.json").read_text())["checklist"], "docs/CHECKLIST.md")
+        self.assertEqual(json.loads((self.target/".delivery/project.json").read_text())["checklist"], "docs/CHECKLIST.md")
         self.assertFalse((self.target/".agents/skills/session-handoff").exists())
     def test_existing_nonempty_refused(self):
         self.target.mkdir()

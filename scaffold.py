@@ -79,7 +79,7 @@ def main():
     existing = inventory(root)
     if args.mode == "plan":
         print(json.dumps({"target": str(root), "existing_document_candidates": existing,
-                          "questions": QUESTIONS, "new_project_files": (*TARGETS, ".codex/delivery.json"),
+                          "questions": QUESTIONS, "new_project_files": (*TARGETS, ".delivery/project.json", ".gitignore"),
                           "adoption": "Use docs/adopt.md; reuse current files; do not run init against existing work."},
                          ensure_ascii=False, indent=2))
         return
@@ -90,7 +90,8 @@ def main():
         answers = validate_answers(json.loads(args.answers.read_text()) if args.answers else
                                    {k: input(q+"\n> ") for k, q in QUESTIONS.items()})
         files = render(answers)
-        files[".codex/delivery.json"] = json.dumps({
+        files[".gitignore"] = '/.delivery/*\n!/.delivery/project.json\n'
+        files[".delivery/project.json"] = json.dumps({
             "project": root.name, "scope": root.name, "framework": "AI-driven-development",
             "goal": "See the confirmed goal in docs/spec.md", "limits": [],
             "rules": ["AGENTS.md"], "checklist": "docs/CHECKLIST.md", "specs": ["docs/spec.md"],
