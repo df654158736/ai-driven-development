@@ -14,7 +14,7 @@ QUESTIONS = {
     "authorization": "What environments/actions are authorized and what needs approval?",
 }
 CORE_SKILLS = ("goal-driven-development", "goal-aligned-design", "codebase-design")
-TARGETS = ("AGENTS.md", "docs/spec.md", "docs/checklist.md", "docs/archive/README.md") + tuple(
+TARGETS = ("AGENTS.md", "docs/spec.md", "docs/CHECKLIST.md", "docs/archive/README.md") + tuple(
     f".agents/skills/{name}/SKILL.md" for name in CORE_SKILLS)
 
 def inventory(root):
@@ -79,7 +79,7 @@ def main():
     existing = inventory(root)
     if args.mode == "plan":
         print(json.dumps({"target": str(root), "existing_document_candidates": existing,
-                          "questions": QUESTIONS, "new_project_files": TARGETS,
+                          "questions": QUESTIONS, "new_project_files": (*TARGETS, ".codex/delivery.json"),
                           "adoption": "Use docs/adopt.md; reuse current files; do not run init against existing work."},
                          ensure_ascii=False, indent=2))
         return
@@ -90,6 +90,13 @@ def main():
         answers = validate_answers(json.loads(args.answers.read_text()) if args.answers else
                                    {k: input(q+"\n> ") for k, q in QUESTIONS.items()})
         files = render(answers)
+        files[".codex/delivery.json"] = json.dumps({
+            "project": root.name, "scope": root.name, "framework": "AI-driven-development",
+            "goal": "See the confirmed goal in docs/spec.md", "limits": [],
+            "rules": ["AGENTS.md"], "checklist": "docs/CHECKLIST.md", "specs": ["docs/spec.md"],
+            "focus": [{"id": "AC-001", "title": "Initial acceptance", "anchor": "| AC-001 |",
+                       "status": "未启动", "next": "Confirm baseline and decompose acceptance with independent evidence."}],
+        }, ensure_ascii=False, indent=2) + "\n"
         paths = {n: safe_target(root, n) for n in files}
     except (OSError, ValueError, EOFError) as exc:
         ap.error(str(exc))

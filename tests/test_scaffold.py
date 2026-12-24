@@ -36,7 +36,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn("Who needs",result.stdout)
         self.assertIn("Warehouse staff find stock",(self.target/"docs/spec.md").read_text())
-        self.assertIn("Pending",(self.target/"docs/checklist.md").read_text())
+        self.assertIn("Pending",(self.target/"docs/CHECKLIST.md").read_text())
     def test_init_dry_run(self):
         self.assertEqual(self.run_cli("init",self.target,"--answers",self.answers).returncode,0)
         self.assertFalse(self.target.exists())
@@ -51,7 +51,7 @@ class ScaffoldTests(unittest.TestCase):
         result=self.run_cli("init",self.target,"--answers",self.answers,"--apply")
         self.assertEqual(result.returncode,0,result.stderr)
         generated=[p for p in self.target.rglob("*") if p.is_file()]
-        self.assertEqual(len(generated),7)
+        self.assertEqual(len(generated),8)
         for name in ("goal-driven-development","goal-aligned-design","codebase-design"):
             installed=self.target/".agents/skills"/name/"SKILL.md"
             self.assertEqual(installed.read_bytes(),(ROOT/"skills"/name/"SKILL.md").read_bytes())
@@ -62,7 +62,7 @@ class ScaffoldTests(unittest.TestCase):
                     if "://" not in link:
                         self.assertTrue((doc.parent/link).is_file(),f"Broken link in {doc}: {link}")
         self.assertFalse((self.target/".agents/skills/debug-agent-reallink").exists())
-        self.assertFalse((self.target/".codex").exists())
+        self.assertEqual(json.loads((self.target/".codex/delivery.json").read_text())["checklist"], "docs/CHECKLIST.md")
         self.assertFalse((self.target/".agents/skills/session-handoff").exists())
     def test_existing_nonempty_refused(self):
         self.target.mkdir()
